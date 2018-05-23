@@ -57,12 +57,13 @@ Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/
 13. In separate terminal tab: lein figwheel-repl desktop (note: wait until sources compiled)
 14. In separate terminal tab: react-native run-desktop
 
-*Note*: `react-native run-desktop` might give this error:
+**Note**: `react-native run-desktop` might give this error:
 ```
 CMake Error at CMakeLists.txt:18 (add_subdirectory):
   add_subdirectory given source
   "/path/status-react/desktop/../node_modules/react-native-webview-bridge/desktop"
   which is not an existing directory.
 ```
-Resolve it with `npm install react-native-webview-bridge`
+Resolve it with `npm install react-native-webview-bridge`.
+
 The app window will say that it is waiting for Figwheel reload. Press Cmd+R to force reload.
