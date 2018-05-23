@@ -32,7 +32,7 @@ Caveats:
 10. If build is success you should be able to find built status-go binaries in ./build directory.
 Please edit CMakeList.txt file to point correct local paths to the status-go lib in your status-react git clone: <path-to-status-react>/modules/react-native-status/desktop/CMakeList.txt
 
-Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/src/github.com/status-im/status-go/build/bin` in CMakeList.txt with your local path to status-go build
+Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/src/github.com/status-im/status-go/build/bin` in CMakeLists.txt with your local path to status-go build
 
 # To setup re-natal dev builds of status-react for Desktop:
 1. git clone https://github.com/status-im/status-react.git
@@ -49,19 +49,20 @@ Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/
    ```
    exports.platforms = ['ios', 'android', 'windows', 'web', 'desktop'];
    ```
-8. Create the following folder inside status-react repo (needed to fix application hanging during blockchain account creation):
-```
-mkdir -p desktop/bin/ethereum/mainnet_rpc
-```
-9. Edit `modules/react-native-status/desktop/rctstatus.cpp`:
-  - add `#include <QCoreApplication>`
-  - change line #112 to `QString networkDir = QCoreApplication::applicationDirPath() + "/" + dataDir;`
-10. lein deps
-11. ./re-natal use-figwheel
-12. ./re-natal enable-source-maps
-13. In separate terminal tab: `npm start` (note: it starts react-native packager )
-14. In separate terminal tab: node ./ubuntu_server.js
-15. In separate terminal tab: lein figwheel-repl desktop (note: wait until sources compiled)
-16. In separate terminal tab: react-native run-desktop
+8. lein deps
+9. ./re-natal use-figwheel
+10. ./re-natal enable-source-maps
+11. In separate terminal tab: `npm start` (note: it starts react-native packager )
+12. In separate terminal tab: node ./ubuntu_server.js
+13. In separate terminal tab: lein figwheel-repl desktop (note: wait until sources compiled)
+14. In separate terminal tab: react-native run-desktop
 
+*Note*: `react-native run-desktop` might give this error:
+```
+CMake Error at CMakeLists.txt:18 (add_subdirectory):
+  add_subdirectory given source
+  "/path/status-react/desktop/../node_modules/react-native-webview-bridge/desktop"
+  which is not an existing directory.
+```
+Resolve it with `npm install react-native-webview-bridge`
 The app window will say that it is waiting for Figwheel reload. Press Cmd+R to force reload.
