@@ -41,7 +41,7 @@ Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/
 4. npm install
 5. react-native desktop (this command should create "desktop" directory in root of your project and default index.desktop.js file as well. note: for some reasons, `npm` internally might remove whole react-native package from node_modules; if this happens, you need to install it back with `npm install react-native`)
 6. remove manually index.desktop.js auto generated file
-7. Edit node_modules\metro\src\defaults.js and change the line
+7. Edit node_modules\metro-bundler\src\defaults.js and change the line
    ```
    exports.platforms = ['ios', 'android', 'windows', 'web'];
    ```
