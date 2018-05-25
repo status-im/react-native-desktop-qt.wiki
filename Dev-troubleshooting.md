@@ -1,6 +1,6 @@
 # Initial setup issues
 
-## `react-native package missing
+## `react-native` package missing
 `npm install` does not install `react-native`, this has to be installed manually.
 
 ## `re-natal` package missing
