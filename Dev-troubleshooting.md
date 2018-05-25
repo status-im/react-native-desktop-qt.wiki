@@ -1,4 +1,4 @@
-# npm
+# Initial setup issues
 
 - `npm install` does not install `react-native`, this has to be installed manually
 - `re-natal` also has to be installed manually
