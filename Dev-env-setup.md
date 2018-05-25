@@ -30,7 +30,7 @@ Caveats:
 8. cd ./lib && go get ./ && cd ..
 9. make statusgo-library
 10. If build is success you should be able to find built status-go binaries in ./build directory.
-Please edit CMakeList.txt file to point correct local paths to the status-go lib in your status-react git clone: <path-to-status-react>/modules/react-native-status/desktop/CMakeList.txt
+Please edit CMakeList.txt file to point correct local paths to the status-go lib in your status-react git clone: <path-to-status-react>/modules/react-native-status/desktop/CMakeLists.txt
 
 Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/src/github.com/status-im/status-go/build/bin` in CMakeLists.txt with your local path to status-go build
 
