@@ -1,5 +1,8 @@
 ## Initial setup issues
 
+### `npm install` hangs
+Downgrade to version 5.5.1: `npm install -g npm@5.5.1`.
+
 ### `react-native` package missing
 `npm install` does not install `react-native`, this has to be installed manually.
 
