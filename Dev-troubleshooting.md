@@ -72,6 +72,10 @@ CMake Error at CMakeLists.txt:18 (add_subdirectory):
 
 ```
 
+### Missed web3 package issue
+
+After last upgrade of react-native-desktop to the v.0.53.3 of original react-native appeared some incompatibility between `react-native` and `web3` packages on npm install. Initially it installed usually fine, but after `react-native desktop` command execution `web3` package is get removed from `node_modules`. Manual install of web3 by `npm install web3` installs `web3` package, but removes `react-native` package. Workaround or solution?
+
 ## App issues
 
 ### `Cannot read property 'views' of undefined` in-app message:
