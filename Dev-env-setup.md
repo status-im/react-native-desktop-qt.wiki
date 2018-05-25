@@ -5,7 +5,7 @@ Note: add qmake to PATH via
 `export PATH=<QT_PATH>/clang_64/bin:$PATH`
 
 Caveats:
-  - if npm hangs at some step, check the version. If it's 5.6.0, try downgrading to 5.5.1 via `npm install -g npm@5.5.1` (or upgrade to 6.0.1)
+  - if npm hangs at some step, check the version. If it's 5.6.0, try downgrading to 5.5.1 via `npm install -g npm@5.5.1`
   - if `status-react/re-natal` is not available, try manually installing via `npm install re-natal` in status-react dir and symlink `re-natal` to `status-react/node_modules/re-natal/index.js`
   - also it might happen that metro-bundler is missing, so you'll have to force install it via `npm install metro-bundler`
 
