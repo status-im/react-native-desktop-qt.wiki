@@ -39,7 +39,9 @@ make[2]: *** [lib/CMakeFiles/react-native.dir/path-to-status-react/modules/react
 make[1]: *** [lib/CMakeFiles/react-native.dir/all] Error 2
 make: *** [all] Error 2
 ```
-After `npm install react-native` we get:
+This means you forgot to set proper paths to status-go's `libstatus.h` in '/path-to-status-react/modules/react-native-status/desktop/CMakeLists.txt`
+
+## `npm install react-native` missing packages issue
 ```
 Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
 CMake Error at CMakeLists.txt:18 (add_subdirectory):
