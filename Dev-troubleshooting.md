@@ -1,10 +1,16 @@
 # Initial setup issues
 
-- `npm install` does not install `react-native`, this has to be installed manually
-- `re-natal` also has to be installed manually
-- `./re-natal enable-source-maps` complains about missing metro-bundler, so it again has to be installed manually. This deletes node_modules/metro and adds node_modules/metro-bundler
-- after that `re-natal` is gone, so again `npm install re-natal`
-- Metro Bundler complaining about duplicate files:
+## `react-native package missing
+`npm install` does not install `react-native`, this has to be installed manually.
+
+## `re-natal` package missing
+`re-natal` also has to be installed manually.
+
+## `enable-source-maps` complains about missing `metro-bundler`
+`./re-natal enable-source-maps` complains about missing metro-bundler, so it again has to be installed manually. This deletes node_modules/metro and adds node_modules/metro-bundler
+Note that afterwards `re-natal` package is gone, so again `npm install re-natal`.
+
+## Metro Bundler complaining about duplicate files
 ```
 error: bundling failed: ambiguous resolution: module `/path-to-status-react/node_modules/react-native/Libraries/react-native/react-native-implementation.js` tries to require `Button`, but there are several files providing this module. You can delete or fix them:
 
@@ -13,7 +19,7 @@ error: bundling failed: ambiguous resolution: module `/path-to-status-react/node
 ```
 This means that Metro Bundler's `defaults.js` does not list `desktop` as a supported platform.
 
-- `react-native run desktop` complaining about missing `qmldir`:
+## `react-native run desktop` complaining about missing `qmldir`:
 ```Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
 Error copying directory from "/path-to-status-react/node_modules/react-native/ReactQt/runtime/src/qmldir" to "/path-to-status-react/desktop/lib/React".
 make[2]: *** [lib/CMakeFiles/copy-qmldir] Error 1
@@ -22,7 +28,7 @@ make: *** [all] Error 2
 ```
 Can be solved by re-running `npm install react-native` which put the `ReactQt/runtime/src/qmldir` file back.
 
-- `react-native run-desktop` complaining about missing `libstatus.h`:
+## `react-native run-desktop` complaining about missing `libstatus.h`:
 ```
 Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
 /path-to-status-react/modules/react-native-status/desktop/rctstatus.cpp:22:10: fatal error: 'libstatus.h' file not found
@@ -62,7 +68,8 @@ CMake Error at CMakeLists.txt:18 (add_subdirectory):
 ```
 
 # App issues
-- `Cannot read property 'views' of undefined` in-app message:
+
+## `Cannot read property 'views' of undefined` in-app message:
 ```
 TypeError: Cannot read property 'views' of undefined
 
