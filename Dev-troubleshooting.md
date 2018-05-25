@@ -4,7 +4,21 @@
 - `re-natal` also has to be installed manually
 - `./re-natal enable-source-maps` complains about missing metro-bundler, so it again has to be installed manually. This deletes node_modules/metro and adds node_modules/metro-bundler
 - after that `re-natal` is gone, so again `npm install re-natal`
-- `react-native run-desktop` gives this:
+- Metro Bundler complaining about duplicate files:
+```
+error: bundling failed: ambiguous resolution: module `/path-to-status-react/node_modules/react-native/Libraries/react-native/react-native-implementation.js` tries to require `Button`, but there are several files providing this module. You can delete or fix them:
+
+  * `/path-to-status-react/node_modules/react-native/Libraries/Components/Button.desktop.js`
+  * `/path-to-status-react/node_modules/react-native/Libraries/Components/Button.js`
+```
+- `react-native run desktop` complaining about missing `qmldir`:
+```Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
+Error copying directory from "/path-to-status-react/node_modules/react-native/ReactQt/runtime/src/qmldir" to "/path-to-status-react/desktop/lib/React".
+make[2]: *** [lib/CMakeFiles/copy-qmldir] Error 1
+make[1]: *** [lib/CMakeFiles/copy-qmldir.dir/all] Error 2
+make: *** [all] Error 2```
+Was solved by re-running `npm install react-native` which put the `ReactQt/runtime/src/qmldir` file back.
+- `react-native run-desktop` complaining about missing `libstatus.h`:
 ```
 Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
 /path-to-status-react/modules/react-native-status/desktop/rctstatus.cpp:22:10: fatal error: 'libstatus.h' file not found
@@ -42,3 +56,28 @@ CMake Error at CMakeLists.txt:18 (add_subdirectory):
   which is not an existing directory.
 
 ```
+
+# App issues
+- `Cannot read property 'views' of undefined` in-app message:
+```
+TypeError: Cannot read property 'views' of undefined
+
+This error is located at:
+    in main-view (created by status_im.ui.screens.desktop.main.views.main_view)
+    in status_im.ui.screens.desktop.main.views.main_view (created by main-views)
+    in RCTView (at View.js:71)
+    in View (created by main-views)
+    in main-views (created by status_im.ui.screens.desktop.main.views.main_views)
+    in status_im.ui.screens.desktop.main.views.main_views (created by main)
+    in RCTView (at View.js:71)
+    in View (created by main)
+    in main (created by status_im.ui.screens.desktop.views.main)
+    in status_im.ui.screens.desktop.views.main (created by status_im.desktop.core.app_root)
+    in status_im.desktop.core.app_root (created by env.desktop.main.reloader)
+    in env.desktop.main.reloader
+    in Unknown (at renderApplication.desktop.js:26)
+    in RCTView (at View.js:71)
+    in View (at renderApplication.desktop.js:25)
+Starting call sendRequest on RCTNetworkingNative... method:POST url: http://localhost:8081/symbolicate
+```
+ Cleaning and setting up the app again helps.
