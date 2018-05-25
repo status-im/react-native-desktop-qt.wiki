@@ -11,6 +11,8 @@ error: bundling failed: ambiguous resolution: module `/path-to-status-react/node
   * `/path-to-status-react/node_modules/react-native/Libraries/Components/Button.desktop.js`
   * `/path-to-status-react/node_modules/react-native/Libraries/Components/Button.js`
 ```
+This means that Metro Bundler's `defaults.js` does not list `desktop` as a supported platform.
+
 - `react-native run desktop` complaining about missing `qmldir`:
 ```Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
 Error copying directory from "/path-to-status-react/node_modules/react-native/ReactQt/runtime/src/qmldir" to "/path-to-status-react/desktop/lib/React".
