@@ -15,40 +15,19 @@ Caveats:
 3. npm update
 4. npm install -g
 
-# Build status-go module
-1. mkdir status-go-root
-2. Install GoLang, make sure that go is available in PATH. On macOS, following steps have to be done:
-  - `export GOPATH=<path_to_status-go-root>`
-  - `export GOROOT=/usr/local/opt/go/libexec`
-  - `export PATH=$PATH:$GOPATH/bin`
-  - `export PATH=$PATH:$GOROOT/bin`
-3. cd status-go-root
-4. mkdir -p src/github.com/status-im && cd src/github.com/status-im
-5. git clone git@github.com:status-im/status-go.git
-6. cd status-go
-7. git checkout develop-desktop
-8. cd ./lib && go get ./ && cd ..
-9. make statusgo-library
-10. If build is success you should be able to find built status-go binaries in ./build directory.
-Please edit CMakeList.txt file to point correct local paths to the status-go lib in your status-react git clone: <path-to-status-react>/modules/react-native-status/desktop/CMakeLists.txt
-
-Replace 2 occurrences of `/Users/vkjr/work/projects/github/status-im3/status-go/src/github.com/status-im/status-go/build/bin` in CMakeLists.txt with your local path to status-go build
-
 # To setup re-natal dev builds of status-react for Desktop:
 1. git clone https://github.com/status-im/status-react.git
 2. cd status-react
 3. git checkout desktop
 4. npm install
-5. react-native desktop (this command should create "desktop" directory in root of your project and default index.desktop.js file as well. note: for some reasons, `npm` internally might remove whole react-native package from node_modules; if this happens, you need to install it back with `npm install react-native`)
-6. remove manually index.desktop.js auto generated file
-7. lein deps
-8. npm install -g re-natal (if you don't have re-natal already)
-9. ./re-natal use-figwheel
-10. ./re-natal enable-source-maps
-11. In separate terminal tab: `npm start` (note: it starts react-native packager )
-12. In separate terminal tab: node ./ubuntu_server.js
-13. In separate terminal tab: lein figwheel-repl desktop (note: wait until sources compiled)
-14. In separate terminal tab: react-native run-desktop
+5. lein deps
+6. npm install -g re-natal (if you don't have re-natal already)
+7. ./re-natal use-figwheel
+8. ./re-natal enable-source-maps
+9. In separate terminal tab: `npm start` (note: it starts react-native packager )
+10. In separate terminal tab: node ./ubuntu_server.js
+11. In separate terminal tab: lein figwheel-repl desktop (note: wait until sources compiled)
+12. In separate terminal tab: react-native run-desktop
 
 **Note**: `react-native run-desktop` might give this error:
 ```
