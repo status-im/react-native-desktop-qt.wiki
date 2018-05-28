@@ -107,3 +107,6 @@ This error is located at:
 Starting call sendRequest on RCTNetworkingNative... method:POST url: http://localhost:8081/symbolicate
 ```
  Cleaning and setting up the app again helps.
+
+### Figwheel compilation causes app blank screen and messed up UI after reload
+Solution: re-run Figwheel and `react-native run-desktop`.
