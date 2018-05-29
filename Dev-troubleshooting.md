@@ -110,3 +110,6 @@ Starting call sendRequest on RCTNetworkingNative... method:POST url: http://loca
 
 ### Figwheel compilation causes app blank screen and messed up UI after reload
 Solution: re-run Figwheel and `react-native run-desktop`.
+
+### Reload JS - blank screen
+Reload again.
