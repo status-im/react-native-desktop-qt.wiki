@@ -25,7 +25,7 @@ Caveats:
 7. ./re-natal use-figwheel
 8. ./re-natal enable-source-maps
 9. In separate terminal tab: `npm start` (note: it starts react-native packager )
-10. In separate terminal tab: node ./ubuntu_server.js
+10. In separate terminal tab: node ./ubuntu-server.js
 11. In separate terminal tab: lein figwheel-repl desktop (note: wait until sources compiled)
 12. In separate terminal tab: react-native run-desktop
 
