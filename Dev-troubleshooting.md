@@ -81,7 +81,7 @@ After last upgrade of react-native-desktop to the v.0.53.3 of original react-nat
 ### Running `react-native run-desktop` shows blank screen
 Re-run `react-native run-desktop` again, this should fix it.
 
-### Complaining about unsupported event `touchEnd`
+### Complaining about `Unsupported top level event type topTouchEnd dispatched`
 Reload JS again.
 
 ### `Cannot read property 'views' of undefined` in-app message:
