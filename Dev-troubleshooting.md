@@ -112,4 +112,5 @@ Starting call sendRequest on RCTNetworkingNative... method:POST url: http://loca
 Solution: re-run Figwheel and `react-native run-desktop`.
 
 ### Reload JS - blank screen
-Reload again.
+Console log for `react-native run-desktop` shows error 533.
+Solution: reload again.
