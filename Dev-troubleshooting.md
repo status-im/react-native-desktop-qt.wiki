@@ -113,4 +113,4 @@ Solution: re-run Figwheel and `react-native run-desktop`.
 
 ### Reload JS - blank screen
 Console log for `react-native run-desktop` shows error 533.
-Solution: reload again.
+Solution: reload again. Still, might hang at `Signing you in...` step. Re-run Figwheel and `react-native run-desktop`
