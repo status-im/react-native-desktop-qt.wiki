@@ -76,6 +76,20 @@ CMake Error at CMakeLists.txt:18 (add_subdirectory):
 
 After last upgrade of react-native-desktop to the v.0.53.3 of original react-native appeared some incompatibility between `react-native` and `web3` packages on npm install. Initially it installed usually fine, but after `react-native desktop` command execution `web3` package is get removed from `node_modules`. Manual install of web3 by `npm install web3` installs `web3` package, but removes `react-native` package. Workaround or solution?
 
+### Go problem
+```
+panic: runloop has just unexpectedly stopped
+
+goroutine 50 [running]:
+github.com/status-im/status-go/vendor/github.com/rjeczalik/notify.init.0.func1()
+        /Users/vvlasov/c/status-react/desktop/modules/react-native-status/desktop/StatusGo/src/github.com/status-im/status-go/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:69 +0x79
+created by github.com/status-im/status-go/vendor/github.com/rjeczalik/notify.init.0
+        /Users/vvlasov/c/status-react/desktop/modules/react-native-status/desktop/StatusGo/src/github.com/status-im/status-go/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:65 +0x4e
+events.js:183
+      throw er; // Unhandled 'error' event
+```
+Related to https://github.com/rjeczalik/notify/issues/139. Solution: re-run.
+
 ## App issues
 
 ### Running `react-native run-desktop` shows blank screen
