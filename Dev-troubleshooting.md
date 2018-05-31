@@ -92,6 +92,14 @@ Related to https://github.com/rjeczalik/notify/issues/139. Solution: re-run.
 
 ## App issues
 
+### Node server crashing
+`node ./ubuntu_server.js` log:
+```
+DEBUG [status-im.utils.handlers:36] - Handling re-frame event:  :signal-event {"type":"node.crashed","event":{"error":"node is already running"}}
+DEBUG [status-im.ui.screens.events:350] - :event-str {"type":"node.crashed","event":{"error":"node is already running"}}
+DEBUG [status-im.utils.instabug:8] - Signal event: {"type":"node.crashed","event":{"error":"node is already running"}}
+DEBUG [status-im.ui.screens.events:362] - Event  node.crashed  not handled
+```
 ### Running `react-native run-desktop` shows blank screen
 Re-run `react-native run-desktop` again, this should fix it.
 
@@ -127,4 +135,21 @@ Solution: re-run Figwheel and `react-native run-desktop`.
 
 ### Reload JS - blank screen
 Console log for `react-native run-desktop` shows error 533.
-Solution: reload again. Still, might hang at `Signing you in...` step. Re-run Figwheel and `react-native run-desktop`
+Solution: reload again. Still, might hang at `Signing you in...` step (due to node attempted to be restarted). Re-run Figwheel and `react-native run-desktop`
+
+### ReactButton.qml non-existent property "elide" error upon startup
+```
+qrc:/qml/ReactButton.qml:33: Error: Cannot assign to non-existent property "elide"
+"Component for qrc:/qml/ReactWebView.qml is not loaded"
+QQmlComponent: Component is not ready
+"Unable to construct item from component qrc:/qml/ReactWebView.qml"
+"Can't create QML item for componenet qrc:/qml/ReactWebView.qml"
+"RCTWebViewView" has no view for inspecting!
+```
+Reload JS does not help, restart.
+
+### After login when several contacts are available: realm errors
+1. `attempting to create an object of type 'chat'...`
+2. `attempting to create an object of type 'transport'...`
+3. Error text containing only public key
+The realm stack trace follows
