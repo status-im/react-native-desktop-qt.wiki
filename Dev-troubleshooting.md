@@ -127,7 +127,7 @@ QQmlComponent: Component is not ready
 "Can't create QML item for componenet qrc:/qml/ReactWebView.qml"
 "RCTWebViewView" has no view for inspecting!
 ```
-Reload JS does not help, restart.
+Reload JS does not help, restarting Figwheel/react-native might not as well. Restarting Metro bundler solved it for me.
 
 ### After login when several contacts are available: realm errors
 1. `attempting to create an object of type 'chat'...`
