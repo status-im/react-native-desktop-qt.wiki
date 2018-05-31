@@ -69,6 +69,22 @@ events.js:183
 ```
 Related to https://github.com/rjeczalik/notify/issues/139. Solution: re-run.
 
+### `goog.require could not find: env.desktop.main`
+Occurs inside `node ./ubuntu_server.js` process:
+```
+Error: goog.require could not find: env.desktop.main
+    at goog.require (eval at <anonymous> (evalmachine.<anonymous>:119443:13), <anonymous>:711:15)
+    at evalmachine.<anonymous>:119542:21
+    at evalmachine.<anonymous>:119445:13
+    at tryCallOne (evalmachine.<anonymous>:14642:14)
+    at evalmachine.<anonymous>:14743:17
+    at evalmachine.<anonymous>:13443:21
+    at _callTimer (evalmachine.<anonymous>:13332:9)
+    at _callImmediatesPass (evalmachine.<anonymous>:13368:9)
+    at Object.callImmediates (evalmachine.<anonymous>:13587:14)
+    at MessageQueue.__callImmediates (evalmachine.<anonymous>:13052:18)
+```
+
 ## App issues
 
 ### Node server crashing
