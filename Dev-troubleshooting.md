@@ -132,5 +132,5 @@ Reload JS does not help, restart.
 ### After login when several contacts are available: realm errors
 1. `attempting to create an object of type 'chat'...`
 2. `attempting to create an object of type 'transport'...`
-3. Error text containing only public key
-The realm stack trace follows
+3. Error text containing only the public key.
+The realm stack trace follows.
