@@ -150,3 +150,17 @@ Reload JS does not help, restarting Figwheel/react-native might not as well. Res
 2. `attempting to create an object of type 'transport'...`
 3. Error text containing only the public key.
 The realm stack trace follows.
+
+### `Cannot read property 'main_views' of undefined` after login
+```
+TypeError: Cannot read property 'main_views' of undefined
+
+This error is located at:
+    in main (created by status_im.ui.screens.desktop.views.main)
+    in status_im.ui.screens.desktop.views.main (created by status_im.desktop.core.app_root)
+    in status_im.desktop.core.app_root (created by env.desktop.main.reloader)
+    in env.desktop.main.reloader
+    in Unknown (at renderApplication.desktop.js:26)
+    in RCTView (at View.js:71)
+    in View (at renderApplication.desktop.js:25)
+```
