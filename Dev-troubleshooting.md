@@ -10,6 +10,7 @@ Create a link:
 ### `enable-source-maps` complains about missing `metro-bundler`
 `./re-natal enable-source-maps` complains about missing metro-bundler, so it again has to be installed manually. This deletes node_modules/metro and adds node_modules/metro-bundler
 Note that afterwards `re-natal` package is gone, so again `npm install re-natal`.
+
 **UPDATE**: should be fixed with https://github.com/status-im/status-react/pull/4566
 
 
