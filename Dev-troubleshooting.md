@@ -84,7 +84,7 @@ Error: goog.require could not find: env.desktop.main
     at Object.callImmediates (evalmachine.<anonymous>:13587:14)
     at MessageQueue.__callImmediates (evalmachine.<anonymous>:13052:18)
 ```
-
+Inside the app it is manifested by `Waiting for Figwheel to load files.` message.
 ## App issues
 
 ### Node server crashing
