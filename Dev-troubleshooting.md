@@ -164,3 +164,23 @@ This error is located at:
     in RCTView (at View.js:71)
     in View (at renderApplication.desktop.js:25)
 ```
+
+### ENOENT exception
+In node server log:
+```
+ignoring exception: Error: read ECONNRESET
+```
+In react-native log:
+```
+./run-app.sh: line 72: 56660 Segmentation fault: 11  /Users/vvlasov/c/status-react/desktop/bin/StatusIm $args
+events.js:183
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: spawn gnome-terminal ENOENT
+    at _errnoException (util.js:992:11)
+    at Process.ChildProcess._handle.onexit (internal/child_process.js:190:19)
+    at onErrorNT (internal/child_process.js:372:16)
+    at _combinedTickCallback (internal/process/next_tick.js:138:11)
+    at process._tickCallback (internal/process/next_tick.js:180:9)
+```
