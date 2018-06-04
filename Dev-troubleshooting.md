@@ -61,9 +61,9 @@ panic: runloop has just unexpectedly stopped
 
 goroutine 50 [running]:
 github.com/status-im/status-go/vendor/github.com/rjeczalik/notify.init.0.func1()
-        /Users/vvlasov/c/status-react/desktop/modules/react-native-status/desktop/StatusGo/src/github.com/status-im/status-go/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:69 +0x79
+        /path-to-status-react/desktop/modules/react-native-status/desktop/StatusGo/src/github.com/status-im/status-go/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:69 +0x79
 created by github.com/status-im/status-go/vendor/github.com/rjeczalik/notify.init.0
-        /Users/vvlasov/c/status-react/desktop/modules/react-native-status/desktop/StatusGo/src/github.com/status-im/status-go/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:65 +0x4e
+        /path-to-status-react/desktop/modules/react-native-status/desktop/StatusGo/src/github.com/status-im/status-go/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:65 +0x4e
 events.js:183
       throw er; // Unhandled 'error' event
 ```
@@ -172,7 +172,7 @@ ignoring exception: Error: read ECONNRESET
 ```
 In react-native log:
 ```
-./run-app.sh: line 72: 56660 Segmentation fault: 11  /Users/vvlasov/c/status-react/desktop/bin/StatusIm $args
+./run-app.sh: line 72: 56660 Segmentation fault: 11  /path-to-status-react/desktop/bin/StatusIm $args
 events.js:183
       throw er; // Unhandled 'error' event
       ^
@@ -188,7 +188,7 @@ or
 ```
 StatusIm(7924,0x70000c1cd000) malloc: *** error for object 0x7f8b1539bd10: incorrect checksum for freed object - object was probably modified after being freed.
 *** set a breakpoint in malloc_error_break to debug
-./run-app.sh: line 72:  7924 Abort trap: 6           /Users/vvlasov/c/status-react/desktop/bin/StatusIm $args
+./run-app.sh: line 72:  7924 Abort trap: 6           /path-to-status-react/desktop/bin/StatusIm $args
 events.js:183
       throw er; // Unhandled 'error' event
       ^
