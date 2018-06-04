@@ -7,12 +7,6 @@ Downgrade to version 5.5.1: `npm install -g npm@5.5.1`.
 Create a link:
 `ln -sf node_modules/re-natal/index.js re-natal`
 
-### `enable-source-maps` complains about missing `metro-bundler`
-`./re-natal enable-source-maps` complains about missing metro-bundler, so it again has to be installed manually. This deletes node_modules/metro and adds node_modules/metro-bundler
-Note that afterwards `re-natal` package is gone, so again `npm install re-natal`.
-
-**UPDATE**: should be fixed with https://github.com/status-im/status-react/pull/4566
-
 
 ### `react-native run desktop` complaining about missing `qmldir`:
 ```Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
@@ -23,35 +17,7 @@ make: *** [all] Error 2
 ```
 Can be solved by re-running `npm install react-native` which put the `ReactQt/runtime/src/qmldir` file back.
 
-### `npm install react-native` missing packages issue
-```
-Command failed: ./build.sh -e "node_modules/react-native-i18n/desktop;node_modules/react-native-config/desktop;node_modules/react-native-fs/desktop;node_modules/react-native-http-bridge/desktop;node_modules/react-native-webview-bridge/desktop;modules/react-native-status/desktop"
-CMake Error at CMakeLists.txt:18 (add_subdirectory):
-  add_subdirectory given source
-  "/path-to-status-react/desktop/../node_modules/react-native-i18n/desktop"
-  which is not an existing directory.
-
-
-CMake Error at CMakeLists.txt:18 (add_subdirectory):
-  add_subdirectory given source
-  "/path-to-status-react/desktop/../node_modules/react-native-config/desktop"
-  which is not an existing directory.
-
-
-CMake Error at CMakeLists.txt:18 (add_subdirectory):
-  add_subdirectory given source
-  "/path-to-status-react/desktop/../node_modules/react-native-fs/desktop"
-  which is not an existing directory.
-
-
-CMake Error at CMakeLists.txt:18 (add_subdirectory):
-  add_subdirectory given source
-  "/path-to-status-react/desktop/../node_modules/react-native-http-bridge/desktop"
-  which is not an existing directory.
-
-```
-
-### Missed web3 package issue
+### Missing web3 package issue
 
 After last upgrade of react-native-desktop to the v.0.53.3 of original react-native appeared some incompatibility between `react-native` and `web3` packages on npm install. Initially it installed usually fine, but after `react-native desktop` command execution `web3` package is get removed from `node_modules`. Manual install of web3 by `npm install web3` installs `web3` package, but removes `react-native` package. Workaround or solution?
 
@@ -69,22 +35,6 @@ events.js:183
 ```
 Related to https://github.com/rjeczalik/notify/issues/139. Solution: re-run.
 
-### `goog.require could not find: env.desktop.main`
-Occurs inside `node ./ubuntu_server.js` process:
-```
-Error: goog.require could not find: env.desktop.main
-    at goog.require (eval at <anonymous> (evalmachine.<anonymous>:119443:13), <anonymous>:711:15)
-    at evalmachine.<anonymous>:119542:21
-    at evalmachine.<anonymous>:119445:13
-    at tryCallOne (evalmachine.<anonymous>:14642:14)
-    at evalmachine.<anonymous>:14743:17
-    at evalmachine.<anonymous>:13443:21
-    at _callTimer (evalmachine.<anonymous>:13332:9)
-    at _callImmediatesPass (evalmachine.<anonymous>:13368:9)
-    at Object.callImmediates (evalmachine.<anonymous>:13587:14)
-    at MessageQueue.__callImmediates (evalmachine.<anonymous>:13052:18)
-```
-Inside the app it is manifested by `Waiting for Figwheel to load files.` message.
 ## App issues
 
 ### Node server crashing
@@ -96,39 +46,6 @@ DEBUG [status-im.utils.instabug:8] - Signal event: {"type":"node.crashed","event
 DEBUG [status-im.ui.screens.events:362] - Event  node.crashed  not handled
 ```
 Solution: prevent starting Node when there is an instance already running.
-
-### Running `react-native run-desktop` shows blank screen
-Re-run `react-native run-desktop` again, this should fix it.
-
-### Complaining about `Unsupported top level event type topTouchEnd dispatched`
-Reload JS again.
-
-### `Cannot read property 'views' of undefined` in-app message:
-```
-TypeError: Cannot read property 'views' of undefined
-
-This error is located at:
-    in main-view (created by status_im.ui.screens.desktop.main.views.main_view)
-    in status_im.ui.screens.desktop.main.views.main_view (created by main-views)
-    in RCTView (at View.js:71)
-    in View (created by main-views)
-    in main-views (created by status_im.ui.screens.desktop.main.views.main_views)
-    in status_im.ui.screens.desktop.main.views.main_views (created by main)
-    in RCTView (at View.js:71)
-    in View (created by main)
-    in main (created by status_im.ui.screens.desktop.views.main)
-    in status_im.ui.screens.desktop.views.main (created by status_im.desktop.core.app_root)
-    in status_im.desktop.core.app_root (created by env.desktop.main.reloader)
-    in env.desktop.main.reloader
-    in Unknown (at renderApplication.desktop.js:26)
-    in RCTView (at View.js:71)
-    in View (at renderApplication.desktop.js:25)
-Starting call sendRequest on RCTNetworkingNative... method:POST url: http://localhost:8081/symbolicate
-```
- Cleaning and setting up the app again helps.
-
-### Figwheel compilation causes app blank screen and messed up UI after reload
-Solution: re-run Figwheel and `react-native run-desktop`.
 
 ### Reload JS - blank screen
 Console log for `react-native run-desktop` shows error 533.
@@ -150,20 +67,6 @@ Reload JS does not help, restarting Figwheel/react-native might not as well. Res
 2. `attempting to create an object of type 'transport'...`
 3. Error text containing only the public key.
 The realm stack trace follows.
-
-### `Cannot read property 'main_views' of undefined` after login
-```
-TypeError: Cannot read property 'main_views' of undefined
-
-This error is located at:
-    in main (created by status_im.ui.screens.desktop.views.main)
-    in status_im.ui.screens.desktop.views.main (created by status_im.desktop.core.app_root)
-    in status_im.desktop.core.app_root (created by env.desktop.main.reloader)
-    in env.desktop.main.reloader
-    in Unknown (at renderApplication.desktop.js:26)
-    in RCTView (at View.js:71)
-    in View (at renderApplication.desktop.js:25)
-```
 
 ### Error: spawn gnome-terminal ENOENT
 In node server log:
