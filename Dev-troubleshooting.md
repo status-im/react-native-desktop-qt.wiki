@@ -184,6 +184,22 @@ Error: spawn gnome-terminal ENOENT
     at _combinedTickCallback (internal/process/next_tick.js:138:11)
     at process._tickCallback (internal/process/next_tick.js:180:9)
 ```
+or
+```
+StatusIm(7924,0x70000c1cd000) malloc: *** error for object 0x7f8b1539bd10: incorrect checksum for freed object - object was probably modified after being freed.
+*** set a breakpoint in malloc_error_break to debug
+./run-app.sh: line 72:  7924 Abort trap: 6           /Users/vvlasov/c/status-react/desktop/bin/StatusIm $args
+events.js:183
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: spawn gnome-terminal ENOENT
+    at _errnoException (util.js:992:11)
+    at Process.ChildProcess._handle.onexit (internal/child_process.js:190:19)
+    at onErrorNT (internal/child_process.js:372:16)
+    at _combinedTickCallback (internal/process/next_tick.js:138:11)
+    at process._tickCallback (internal/process/next_tick.js:180:9)
+```
 
 ### statusgo error during `react-native run-desktop`
 
