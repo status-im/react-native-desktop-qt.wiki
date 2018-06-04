@@ -165,7 +165,7 @@ This error is located at:
     in View (at renderApplication.desktop.js:25)
 ```
 
-### ENOENT exception
+### Error: spawn gnome-terminal ENOENT
 In node server log:
 ```
 ignoring exception: Error: read ECONNRESET
