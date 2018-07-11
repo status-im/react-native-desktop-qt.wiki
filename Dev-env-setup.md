@@ -1,5 +1,14 @@
 # Prerequisites:
-lein, node.js v.8 , cmake, Qt 5.9.1, Qt's qmake available in PATH
+lein, node.js v.8 , cmake, cmake-extra-modules, Qt 5.9.1, Qt's qmake available in PATH
+
+cmake-extra-modules can be installed by running:
+```
+Linux:
+sudo apt install extra-cmake-modules
+
+MacOS:
+brew install kde-mac/kde/kf5-extra-cmake-modules
+```
 
 Note: add qmake to PATH via
 `export PATH=<QT_PATH>/clang_64/bin:$PATH`
