@@ -131,3 +131,10 @@ echo 999999 | sudo tee -a /proc/sys/fs/inotify/max_user_watches && echo 999999 |
 /proc/sys/fs/inotify/max_queued_events && echo 999999 | sudo tee -a /proc/sys/fs/inotify/max_user_instances &&
 watchman shutdown-server && sudo sysctl -p
 ```
+
+### metro bundler caching issue
+
+Time to time metro bundler for some reasons doesn't recognize changes in JavaScript sources and returns old version of the files on react-native app request. Cleaning of cache should help to solve the issue (usually running `npm start --reset-cache` should work on MacOS) . 
+
+On Linux metro bundler saves cache to the following directories:
+/tmp/metro-cache-*
