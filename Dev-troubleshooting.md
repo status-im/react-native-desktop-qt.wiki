@@ -134,7 +134,7 @@ watchman shutdown-server && sudo sysctl -p
 
 ### metro bundler caching issue
 
-Time to time metro bundler for some reasons doesn't recognize changes in JavaScript sources and returns old version of the files on react-native app request. Cleaning of cache should help to solve the issue (usually running `npm start --reset-cache` should work on MacOS) . 
+Time to time metro bundler for some reasons doesn't recognize changes in JavaScript sources and returns old version of the files on react-native app request. Cleaning of cache should help to solve the issue (usually running `react-native start --reset-cache` to start the bundler should work) . 
 
-On Linux metro bundler saves cache to the following directories:
+On Linux metro bundler saves cache to the following directories (can be removed manually):
 /tmp/metro-cache-*
