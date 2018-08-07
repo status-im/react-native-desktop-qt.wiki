@@ -25,7 +25,7 @@ Caveats:
 # To setup re-natal dev builds of status-react for Desktop:
 1. git clone https://github.com/status-im/status-react.git
 2. cd status-react
-3. git checkout desktop
+3. scripts/prepare-for-platform.sh desktop
 4. npm install
 5. lein deps
 6. ./re-natal use-figwheel
