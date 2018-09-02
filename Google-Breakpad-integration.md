@@ -24,6 +24,6 @@ To structure symbols file correctly you can do following next:
 `$mkdir -p ./symbols/StatusIm/6EDC6ACDB282125843FD59DA9C81BD830`  
 `$mv StatusIm.sym ./symbols/StatusIm/6EDC6ACDB282125843FD59DA9C81BD830`
 
-3. Generate stack trace by running `minidump_stackwalk` tool on minidump file submitted by user with passing the path to previously generated symbol files:
+3. Generate readable stack trace pointing to the place with crash by running `minidump_stackwalk` tool on minidump file submitted by user with passing the path to previously generated symbol files:
 
 `$google-breakpad/src/processor/minidump_stackwalk 09fd98ec-d55c-29e1-4ae067b0-4aaec0d6.dmp ./symbols`
