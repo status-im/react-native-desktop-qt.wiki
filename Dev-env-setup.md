@@ -28,7 +28,7 @@ Caveats:
 3. scripts/prepare-for-platform.sh desktop
 4. npm install
 5. lein deps
-6. ./re-natal use-figwheel
+6. ./re-natal use-figwheel (run `ln -s node_modules/re-natal/index.js re-natal` if you don't have `re-natal`)
 7. ./re-natal enable-source-maps
 8. In separate terminal tab: `npm start` (note: it starts react-native packager )
 9. In separate terminal tab: node ./ubuntu-server.js
