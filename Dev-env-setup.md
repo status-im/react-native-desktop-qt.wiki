@@ -10,8 +10,14 @@ MacOS:
 brew install kde-mac/kde/kf5-extra-cmake-modules
 ```
 
-Note: add qmake to PATH via
+Note: add qmake to PATH via:
+```
+Linux:
+`export PATH=<QT_PATH>/gcc_64/bin:$PATH`
+
+MacOS:
 `export PATH=<QT_PATH>/clang_64/bin:$PATH`
+```
 
 Caveats:
   - if npm hangs at some step, check the version. If it's 5.6.0, try downgrading to 5.5.1 via `npm install -g npm@5.5.1`
