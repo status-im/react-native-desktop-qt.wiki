@@ -13,10 +13,10 @@ brew install kde-mac/kde/kf5-extra-cmake-modules
 Note: add qmake to PATH via:
 ```
 Linux:
-`export PATH=<QT_PATH>/gcc_64/bin:$PATH`
+export PATH=<QT_PATH>/gcc_64/bin:$PATH
 
 MacOS:
-`export PATH=<QT_PATH>/clang_64/bin:$PATH`
+export PATH=<QT_PATH>/clang_64/bin:$PATH
 ```
 
 Caveats:
