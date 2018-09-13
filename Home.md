@@ -1,1 +1,1 @@
-Welcome to the react-native-desktop wiki!
+Wiki moved to [https://docs.status.im/docs/build_desktop.html](https://docs.status.im/docs/build_desktop.html)
